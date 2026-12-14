@@ -25,7 +25,7 @@ def check():
                  'shadow.isHidden = canUseGlass', 'UIAccessibility.isReduceTransparencyEnabled'):
         assert text in bridge,text
     for text in ('TSMMenuGlassPlatterView', 'isUserInteractionEnabled = false',
-                 '.systemChromeMaterialDark', '.systemChromeMaterialLight', 'vDSP_mmul'):
+                 '.systemUltraThinMaterialDark', '.systemUltraThinMaterialLight', 'vDSP_mmul'):
         assert text in glass,text
     assert 'Accelerate' in CONFIG['frameworks']
     assert all((ROOT/'licenses'/('GlassPlatter-'+kind)).is_file() for kind in ('LICENSE','NOTICE'))
@@ -36,7 +36,7 @@ def check():
     assert 'reject(menu,"app-inactive")' not in bridge
     for text in ('TheseusView','CADisplayLink','renderNow','captureRect','import Metal'):
         assert text not in bridge,text
-    assert CONFIG['version']=='1.1' and CONFIG['package']=='com.banshengnianhua.theseusmenu'
+    assert CONFIG['version']=='1.2' and CONFIG['package']=='com.banshengnianhua.theseusmenu'
     return {'status':'passed','sources':{k:[rel(p) for p in v] for k,v in sources.items()},'native_build_executed':False,'device_validation_executed':False}
 if __name__=='__main__':
     import argparse

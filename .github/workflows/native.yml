@@ -1,5 +1,5 @@
 name: TheseusMenu native
-run-name: TheseusMenu 1.1 native (${{ github.sha }})
+run-name: TheseusMenu 1.2 native (${{ github.sha }})
 on:
   workflow_dispatch:
 permissions:

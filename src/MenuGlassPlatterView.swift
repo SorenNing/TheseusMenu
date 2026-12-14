@@ -11,7 +11,7 @@ final class MenuGlassPlatterView: UIView {
     private var chromeRect: CGRect { bounds.insetBy(dx: Self.chromeSideInset, dy: -Self.chromeOutset) }
     private static let darkEdgeGlow: [CGFloat] = [53, 38, 25, 10, 8, 7, 6, 5, 4, 4, 3, 3, 2, 2, 2, 1, 1]
     private static let lightEdgeGlow: [CGFloat] = [43, 30, 17, 6, 4, 3, 2, 2, 1, 1]
-    private let platter = UIVisualEffectView(effect: UIBlurEffect(style: .systemChromeMaterialLight))
+    private let platter = UIVisualEffectView(effect: UIBlurEffect(style: .systemUltraThinMaterialLight))
     private var menuStyle: UIUserInterfaceStyle = .light
 
     func setMenuAppearance(dark: Bool) {
@@ -19,7 +19,7 @@ final class MenuGlassPlatterView: UIView {
         guard style != menuStyle else { return }
         menuStyle = style
         platter.overrideUserInterfaceStyle = style
-        platter.effect = UIBlurEffect(style: dark ? .systemChromeMaterialDark : .systemChromeMaterialLight)
+        platter.effect = UIBlurEffect(style: dark ? .systemUltraThinMaterialDark : .systemUltraThinMaterialLight)
         applyAppearance()
     }
 

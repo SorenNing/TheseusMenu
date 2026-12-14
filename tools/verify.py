@@ -192,6 +192,7 @@ def verify(path, arch, native=True):
                     'RootHide runtime dependency mismatch '+name)
             if name == main:
                 require(b'TSMMenuBridge\x00' in files[name], 'Theseus menu bridge missing')
+                require(b'TSMMenuGlassPlatterView\x00' in files[name], 'GlassPlatter menu adapter missing')
                 require(b'NGClearDockView\x00' not in files[name], 'Unexpected desktop integration')
                 require(item['install_name'] == '@rpath/TheseusMenu.dylib', 'Wrong main install name')
                 require(any('libswiftCore.dylib' in p for p in item['dependencies']), 'Main must link actual Swift runtime')

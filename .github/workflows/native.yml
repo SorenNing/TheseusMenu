@@ -1,0 +1,30 @@
+name: TheseusMenu native
+run-name: TheseusMenu 1.1 native (${{ github.sha }})
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: macos-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Source checks and menu geometry regression
+        run: |
+          make check
+          for test in tools/test-*.py; do python3 "$test"; done
+          xcrun swiftc -frontend -parse src/*.swift
+      - name: Build signed rootless and RootHide packages
+        run: python3 tools/build.py --arch all
+      - name: Re-extract final packages and verify strict signatures
+        run: python3 tools/verify-dist.py arm64 arm64e
+      - name: Upload packages and verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: TheseusMenu-native-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            dist/
+            evidence/
+          if-no-files-found: warn

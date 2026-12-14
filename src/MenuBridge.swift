@@ -114,6 +114,7 @@ private final class MenuState: NSObject {
     weak var nativeShadow: UIView?
     let material = WhiteMaterialView(frame: .zero)
     let shadow = UIView(frame: .zero)
+    private let glass = MenuGlassPlatterView(frame: .zero)
     private let capsule = CAShapeLayer()
     private var previousMask: CALayer?
     private var lastMaskRect = CGRect.null
@@ -434,7 +435,12 @@ private final class MenuState: NSObject {
         previousBackdropOpacity = backdrop.layer.opacity
         previousBackdropHidden = backdrop.layer.isHidden
         previousShadowOpacity = nativeShadow?.layer.opacity ?? 1
+        glass.accessibilityElementsHidden = true
+        glass.isHidden = true
         menu.insertSubview(shadow, belowSubview: effect)
+        // Keep live blur outside the foreground effect subtree, so the capsule
+        // mask cannot clip GlassPlatter's rim or shadow.
+        menu.insertSubview(glass, belowSubview: effect)
         effect.contentView.insertSubview(material, at: 0)
         applyAppearance()
         observer = NotificationCenter.default.addObserver(forName: UIApplication.didEnterBackgroundNotification, object: nil, queue: .main) { [weak self] _ in self?.stop() }
@@ -475,7 +481,6 @@ private final class MenuState: NSObject {
         let isDark = dark
         let background = isDark ? UIColor(white: 0.16, alpha: 0.80) : UIColor.white.withAlphaComponent(0.80)
         if material.backgroundColor != background { material.backgroundColor = background }
-        status = isDark ? "dark-80" : "white-80"
         updateForeground(in: effect.contentView, dark: isDark)
         centerContent()
         let frame = materialRect()
@@ -494,7 +499,17 @@ private final class MenuState: NSObject {
             shadow.layer.shadowPath = UIBezierPath(roundedRect: shadow.bounds, cornerRadius: min(shadow.bounds.width,shadow.bounds.height)/2).cgPath
             lastShadowRect = rect
         }
-        shadow.isHidden = false
+        let canUseGlass = menu.window != nil && glass.superview === menu &&
+            rect.width.isFinite && rect.height.isFinite && rect.minX.isFinite && rect.minY.isFinite &&
+            rect.width > rect.height && rect.height >= 24 && rect.width <= 1024 && rect.height <= 100
+        if canUseGlass {
+            if glass.frame != rect { glass.frame = rect }
+            glass.setMenuAppearance(dark: isDark)
+        }
+        glass.isHidden = !canUseGlass
+        material.isHidden = canUseGlass
+        shadow.isHidden = canUseGlass
+        status = canUseGlass ? (isDark ? "glass-dark" : "glass-light") : (isDark ? "dark-80" : "white-80")
         updateArrows(in: effect.contentView, dark: isDark, frame: frame)
         if let collection = collection {
             separators.removeAll { entry in
@@ -528,6 +543,7 @@ private final class MenuState: NSObject {
         for (v,base,applied) in centered where v.transform == applied { v.transform = base }
         centered.removeAll()
         separators.removeAll()
+        glass.removeFromSuperview()
         material.removeFromSuperview(); shadow.removeFromSuperview()
         CATransaction.commit()
     }
@@ -557,7 +573,7 @@ private final class MenuState: NSObject {
             (objc_getAssociatedObject(menu,&reasonKey) as? String ?? "not-seen")
     }
     @objc(diagnosticSourceForMenu:) static func diagnosticSourceForMenu(_ menu: UIView) -> String {
-        "not-needed: adaptive-80"
+        "not-needed: glass-platter"
     }
     private static func reject(_ menu: UIView, _ reason: String) {
         remove(menu)

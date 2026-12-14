@@ -1,3 +1,12 @@
+# TheseusMenu 1.1 — GlassPlatter
+
+- 将从 27TabBar 0.2.50 提取的 [GlassPlatter](https://github.com/ning682/GlassPlatter/tree/df6eca8f00abcdd078b1aafc431223388558f706) 接入系统文本编辑菜单；原项目不改。保留 Apache-2.0 与 NOTICE，适配版本仅加深浅色切换与菜单专用类名。
+- 保持原有布局、动作、翻页与点击区域。使用同层不接收触摸的 UIKit 实时模糊底托，不截屏、不持续轮询、不引入 Metal。尺寸不适合时使用 0.2.6 原有底色和阴影，开启降低透明度时使用系统外观。
+- 真机重点：浅／深背景是否正确模糊、文字对比度、粘贴槽位裁切、翻页和前后台复用。本项目现有 83% 高度未改。
+- 构建：macOS + Xcode，`python3 tools/build.py --arch all`，`python3 tools/verify-dist.py arm64 arm64e`。GitHub Actions 只接受手动触发。
+
+以下为 1.0（源码 0.2.6）基线说明：
+
 # TheseusMenu 0.2.6 Adaptive（源码版）
 
 作者/维护者：半生年华。包名 `com.banshengnianhua.theseusmenu`，保持原包名与 1.0 包版本；源码修订号 0.2.6。

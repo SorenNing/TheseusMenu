@@ -1,15 +1,16 @@
 {
   "name": "编辑菜单",
   "package": "com.banshengnianhua.theseusmenu",
-  "version": "1.0",
-  "author": "半生年华",
+  "version": "1.1",
+  "author": "Ning&半生年华",
   "repository": "https://github.com/valzevul/Theseus",
   "deployment": "16.0",
   "frameworks": [
     "Foundation",
     "UIKit",
     "QuartzCore",
-    "CoreGraphics"
+    "CoreGraphics",
+    "Accelerate"
   ],
   "variants": {
     "arm64": {
@@ -28,6 +29,6 @@
     }
   },
   "source_baseline": "TheseusMenu 0.2.6 Adaptive",
-  "maintainer": "半生年华",
-  "description": "如题"
+  "maintainer": "Ning&半生年华",
+  "description": "使用 GlassPlatter 玻璃底托的系统文本编辑菜单"
 }
